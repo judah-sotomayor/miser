@@ -1,4 +1,8 @@
 # A temporary measure until the packages are all supported properly.
+# Whenever a package is patched upstream, fix the `rev = ` line to point to the appropriate commit.
+# Then remove the `patches =` line.
+#
+# When cl-nix-lite updates to a patched package, remove the entire `package = ` section.
 final: prev: {
   asdf = prev.asdf.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ./tests/bench/deps/asdf/master.patch ];
