@@ -98,6 +98,36 @@ final: prev: {
     };
   });
 
+  "trivia.cffi" = final.trivia.overrideAttrs {
+    lispSystems = [
+      "trivia.trivial"
+      "trivia.cffi"
+    ];
+  };
+
+  "trivia.fset" = final.trivia.overrideAttrs {
+    lispSystems = [
+      "trivia.trivial"
+      "trivia.fset"
+    ];
+  };
+
+  "trivia.ppcre" = final.trivia.overrideAttrs {
+    lispSystems = [
+      "trivia.trivial"
+      "trivia.ppcre"
+    ];
+  };
+
+  "trivia.quasiquote" = final.trivia.overrideAttrs {
+    lispSystems = [
+      "trivia"
+      "trivia.quasiquote"
+    ];
+  };
+
+  "trivia.trivial" = final.trivia.overrideAttrs { lispSystems = [ "trivia.trivial" ]; };
+
   trivial-arguments = prev.trivial-arguments.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../tests/bench/deps/trivial-arguments/miser.patch ];
     src = builtins.fetchGit {
