@@ -145,6 +145,15 @@ final: prev: {
     };
   });
 
+  type-i = prev.type-i.overrideAttrs {
+    lispDependencies = [
+      prev.alexandria
+      prev.introspect-environment
+      final."trivia.trivial"
+      prev.lisp-namespace
+    ];
+  };
+
   usocket = prev.usocket.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../tests/bench/deps/usocket/miser.patch ];
     src = builtins.fetchGit {
